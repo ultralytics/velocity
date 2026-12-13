@@ -30,7 +30,7 @@ To execute the code within this repository, ensure you meet the following prereq
   - [`torch`](https://pytorch.org/): An open-source [deep learning](https://www.ultralytics.com/glossary/deep-learning-dl) framework ([PyTorch](https://www.ultralytics.com/glossary/pytorch)).
   - [`opencv-python`](https://pypi.org/project/opencv-python/): [OpenCV](https://opencv.org/) library for [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) tasks.
   - [`exifread`](https://github.com/ianare/exif-py): Library to read Exif metadata from image files.
-  - [`bokeh`](https://bokeh.org/) (optional): For interactive data visualization.
+  - [`bokeh`](https://bokeh.org/): For interactive data visualization.
 
 - **MATLAB 2018a or newer**: Some scripts require [MATLAB](https://www.mathworks.com/products/matlab.html). Clone the common functions repository and add it to your MATLAB path:
 
@@ -45,6 +45,7 @@ To execute the code within this repository, ensure you meet the following prereq
   ```
 
   Ensure the following MATLAB toolboxes are installed:
+  - `Computer Vision Toolbox`
   - `Statistics and Machine Learning Toolbox`
   - `Signal Processing Toolbox`
 
@@ -58,7 +59,7 @@ This repository offers various methods for vehicle speed estimation using SFM an
 
 If this repository contributes to your research or project, please cite it using the following DOI:
 
-[![DOI](https://zenodo.org/badge/126519968.svg)](https://zenodo.org/badge/latestdoi/126519968)
+[![DOI](https://zenodo.org/badge/126519968.svg)](https://doi.org/10.5281/zenodo.3463432)
 
 ## 💡 Contribute
 

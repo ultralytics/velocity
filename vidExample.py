@@ -57,7 +57,7 @@ def vidExamplefcn():
     _ = np.linalg.inv(np.random.rand(3, 3) @ np.random.rand(3, 3))  # for profiling purposes
 
     # Iterate over images
-    proc_dt = np.zeros([n, 1])
+    proc_dt = np.zeros(n)
     print(f"Starting image processing on {filename} ...")
     print(
         ("\n" + "%13s" * 9)

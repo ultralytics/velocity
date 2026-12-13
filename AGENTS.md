@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-Ultralytics Velocity (AGPL-3.0) estimates vehicle speed from imagery using Structure from Motion: it tracks a license plate of known physical dimensions across frames, recovers camera pose from those correspondences, and differentiates the resulting positions over EXIF timestamps. The repository holds a Python implementation, an earlier MATLAB implementation, and a small sample dataset — it is research code, not a package.
+Vehicle speed estimation from a tracked license plate (Structure from Motion). Research scripts, not a package.
 
 ## Core Principles (CRITICAL)
 
@@ -31,31 +29,25 @@ After opening a PR:
 ## Commands
 
 ```bash
-pip3 install -U -r requirements.txt # numpy, scipy, torch, opencv-python, exifread, bokeh
-python vidExample.py                # main pipeline over data/IMG_4134.MOV, writes "bokeh plots.html"
+pip3 install -U -r requirements.txt
+python vidExample.py # runs the pipeline on data/IMG_4134.MOV and writes "bokeh plots.html"
 ```
 
-```matlab
-runExample  % MATLAB pipeline; needs https://github.com/ultralytics/functions-matlab on the path
-```
+There is no test suite or build; CI is only `format.yml` (Ruff, docstrings, Prettier, codespell, Lychee) and `cla.yml`. `matlab/runExample.m` is the MATLAB version of the same pipeline and needs `ultralytics/functions-matlab` on the MATLAB path.
 
-There is no test suite. CI is `.github/workflows/format.yml` (Ruff, docformatter, Prettier, codespell auto-applied to PR branches) and `cla.yml`.
+## Where to look
 
-## Architecture
-
-`vidExample.py` is the single Python entry point and drives everything in one loop over frames:
-
-- `utils/images.py` reads EXIF (`importEXIF`, `fcnEXIF2LLAT` for lat/lon/alt/time) and returns per-device intrinsics from `getCameraParams`; camera calibrations live in `matlab/*.mat` files keyed by source filename.
-- `utils/KLT.py` tracks the plate region between frames (`KLTmain`, `KLTregional`) on top of `cv2.calcOpticalFlowPyrLK`, with a SURF-based affine fallback.
-- `utils/NLS.py` solves camera pose by nonlinear least squares (`estimateWorldCameraPose`, `extrinsicsPlanar`, `fcnNLS_*`) against the known plate geometry from `utils/common.py:worldPointsLicensePlate`.
-- `utils/MSV.py` performs the multi-frame scene-velocity refinement invoked once at frame 5 (`fcnMSV1_t`), triangulating tracked points to update the 3D point cloud.
-- `utils/common.py` and `utils/transforms.py` hold the shared math (image↔world projection, sigma rejection, rpy/DCM/quaternion conversions); `plots.py` renders the Bokeh result page.
-
-`matlab/` is the original implementation of the same pipeline (`runExample.m` plus `matlab/functions/`) and is kept for reference; `data/` holds the sample stills and clips it was validated against.
+- Entry point and per-frame loop → `vidExample.py`; Bokeh output → `plots.py`.
+- EXIF and camera intrinsics (`getCameraParams`, hardcoded per `platform`) → `utils/images.py`; initial plate corners `q` per clip → `matlab/<source filename>.mat`.
+- Plate tracking (KLT, SURF fallback) → `utils/KLT.py`; camera pose least squares → `utils/NLS.py`; multi-frame refinement → `utils/MSV.py`.
+- Shared geometry (projection, plate dimensions `worldPointsLicensePlate`) → `utils/common.py`; rotations → `utils/transforms.py`.
 
 ## Conventions
 
-- Every Python and MATLAB file starts with the `Ultralytics 🚀 AGPL-3.0 License` header — Ultralytics Actions adds it automatically; don't add or revert it manually.
-- Function names deliberately mirror the MATLAB originals (`fcn*` prefix, camelCase); keep new Python helpers consistent with their MATLAB counterpart rather than renaming one side only.
-- `plots.py` targets the Bokeh 1.x API (`plot_width`/`plot_height`, `legend=`); it will not run unmodified on Bokeh 3.x, and `requirements.txt` does not pin a version.
-- `utils/vid2images.py` is a personal frame-extraction utility with a hardcoded local path and runs on import — it is not part of the pipeline.
+- Python names mirror the MATLAB originals (`fcn*` prefix, camelCase, comments like `# MATLAB worldToImage copy`); keep both sides consistent rather than renaming one.
+
+## Pitfalls
+
+- The format bot runs Ruff with `--unsafe-fixes`, whose RUF005 fix once turned `xy0 + [dx, dy]` (NumPy elementwise add) into list unpacking in `utils/KLT.py`. Write NumPy-plus-list arithmetic as `arr + np.float32([...])` so it can't be rewritten.
+- The SURF fallback in `utils/KLT.py` calls `cv2.xfeatures2d`, which needs a non-free `opencv-contrib-python` build, not the `opencv-python` in `requirements.txt`.
+- `utils/vid2images.py` is a standalone script with a hardcoded local path that runs on import; it is not part of the pipeline.

@@ -25,8 +25,8 @@ def plotresults(cam, im, P, S, B, bbox):
     a = plotting.figure(
         x_range=(0, w),
         y_range=(h, 0),
-        plot_width=round(600 * w / h),
-        plot_height=600,
+        width=round(600 * w / h),
+        height=600,
         x_axis_label=f"pixel (1 - {w!s})",
         y_axis_label=f"pixel (1 - {h!s})",
         title=cam["filename"],
@@ -53,23 +53,23 @@ def plotresults(cam, im, P, S, B, bbox):
         # a.scatter(P[2].ravel()[i], P[3].ravel()[i], size=9, fill_color=fc, fill_alpha=0.3, line_color=None)
         for i in range(n - 1):  # list((0, n - 1)):  # plot first and last
             # for i in range(n):  # plot all
-            a.circle(
+            a.scatter(
                 P[0, :, i],
                 P[1, :, i],
                 color=colors[i],
-                legend=f"image {i!s}",
+                legend_label=f"image {i!s}",
                 line_width=1,
             )
-            a.circle(P[2, :, i], P[3, :, i], color=colors[i], size=10, alpha=0.6)
+            a.scatter(P[2, :, i], P[3, :, i], color=colors[i], size=10, alpha=0.6)
     else:
-        a.circle(P[0].ravel(), P[1].ravel(), color=colors[0], legend="Points", line_width=2)
-        a.circle(P[2].ravel(), P[3].ravel(), color=colors[1], legend="Reprojections", size=10, alpha=0.6)
+        a.scatter(P[0].ravel(), P[1].ravel(), color=colors[0], legend_label="Points", line_width=2)
+        a.scatter(P[2].ravel(), P[3].ravel(), color=colors[1], legend_label="Reprojections", size=10, alpha=0.6)
 
     # Plot 2 - 3d
     x, _y, z = np.split(B[:, :3], 3, axis=1)
     b = plotting.figure(
-        plot_width=350,
-        plot_height=300,
+        width=350,
+        height=300,
         x_axis_label="Y (m)",
         y_axis_label="X (m)",
         title="Position",
@@ -81,8 +81,8 @@ def plotresults(cam, im, P, S, B, bbox):
     c = plotting.figure(
         x_range=(0, n),
         y_range=(0, round(S[1:, 7].max())),
-        plot_width=350,
-        plot_height=300,
+        width=350,
+        height=300,
         x_axis_label="image",
         y_axis_label="distance (m)",
         title=f"Distance = {S[-1, 7]:.2f}m in {S[-1, 5] - S[0, 5]:.3f}s",
@@ -94,8 +94,8 @@ def plotresults(cam, im, P, S, B, bbox):
     d = plotting.figure(
         x_range=(0, n),
         y_range=(0, S[1:, 8].max() + 1),
-        plot_width=350,
-        plot_height=300,
+        width=350,
+        height=300,
         x_axis_label="image",
         y_axis_label="speed (km/h)",
         title=f"Speed = {S[1:, 8].mean():.2f} +/- {S[1:, 8].std():.2f} km/h",
@@ -104,15 +104,15 @@ def plotresults(cam, im, P, S, B, bbox):
     )
 
     # Circles plots 2-4
-    b.circle(0, 0, color=colors[-1], line_width=15)
+    b.scatter(0, 0, color=colors[-1], line_width=15)
     if colorbyframe:
         b.scatter(x.ravel(), z.ravel(), fill_color=colors, line_color=colors, size=10)
         c.scatter(xn[1:], S[1:, 7], fill_color=colors[1:], line_color=colors[1:], size=10)
         d.scatter(xn[1:], S[1:, 8], fill_color=colors[1:], line_color=colors[1:], size=10)
     else:
-        b.circle(x.ravel(), z.ravel(), color=colors[0], line_width=2)
-        c.circle(xn[1:], S[1:, 7], color=colors[0], line_width=2)
-        d.circle(xn[1:], S[1:, 8], color=colors[0], line_width=2)
+        b.scatter(x.ravel(), z.ravel(), color=colors[0], line_width=2)
+        c.scatter(xn[1:], S[1:, 7], color=colors[0], line_width=2)
+        d.scatter(xn[1:], S[1:, 8], color=colors[0], line_width=2)
 
     # Plot lines
     a.multi_line(P[0].tolist(), P[1].tolist(), color="white", alpha=0.7, line_width=1)
@@ -155,8 +155,8 @@ def imshow(im, im2=None, p1=None, p2=None):
     p = plotting.figure(
         x_range=(0, w),
         y_range=(h, 0),
-        plot_width=round(800 * w / h),
-        plot_height=800,
+        width=round(800 * w / h),
+        height=800,
         x_axis_label=f"pixel (1 - {w!s})",
         y_axis_label=f"pixel (1 - {h!s})",
         title="image",
@@ -183,9 +183,9 @@ def imshow(im, im2=None, p1=None, p2=None):
     colors = bokeh_colors(3)
     if im2 is None:
         if p1 is not None:
-            p.circle(p1[:, 0], p1[:, 1], color=colors[0], line_width=2)
+            p.scatter(p1[:, 0], p1[:, 1], color=colors[0], line_width=2)
         if p2 is not None:
-            p.circle(p2[:, 0], p2[:, 1], color=colors[1], line_width=2)
+            p.scatter(p2[:, 0], p2[:, 1], color=colors[1], line_width=2)
             p.multi_line(
                 np.concatenate((p1[:, 0, None], p2[:, 0, None]), 1).tolist(),
                 np.concatenate((p1[:, 1, None], p2[:, 1, None]), 1).tolist(),
@@ -200,8 +200,8 @@ def imshow(im, im2=None, p1=None, p2=None):
         q = plotting.figure(
             x_range=(0, w),
             y_range=(h, 0),
-            plot_width=round(600 * w / h),
-            plot_height=600,
+            width=round(600 * w / h),
+            height=600,
             x_axis_label=f"pixel (1 - {w!s})",
             y_axis_label=f"pixel (1 - {h!s})",
             title="image",
