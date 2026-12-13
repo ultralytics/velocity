@@ -87,7 +87,7 @@ def KLTregional(im0, im, p0, T, lk_param, fbt=1.0, translateFlag=False):
 
     # convert p back to im coordinates
     if translateFlag:
-        p = pa + ([*xy0, dx, dy]).astype(np.float32)
+        p = pa + xy0 + np.float32([dx, dy])
     else:
         p = addcol1(pa + xy0) @ T
 

@@ -48,6 +48,6 @@ There is no test suite or build; CI is only `format.yml` (Ruff, docstrings, Pret
 
 ## Pitfalls
 
-- `plots.py` uses the Bokeh < 3 API (`plot_width`, `legend=`), and Bokeh 2.x needs NumPy < 2; `requirements.txt` pins neither.
+- The format bot runs Ruff with `--unsafe-fixes`, whose RUF005 fix once turned `xy0 + [dx, dy]` (NumPy elementwise add) into list unpacking in `utils/KLT.py`. Write NumPy-plus-list arithmetic as `arr + np.float32([...])` so it can't be rewritten.
 - The SURF fallback in `utils/KLT.py` calls `cv2.xfeatures2d`, which needs a non-free `opencv-contrib-python` build, not the `opencv-python` in `requirements.txt`.
 - `utils/vid2images.py` is a standalone script with a hardcoded local path that runs on import; it is not part of the pipeline.

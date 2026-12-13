@@ -30,7 +30,7 @@ To execute the code within this repository, ensure you meet the following prereq
   - [`torch`](https://pytorch.org/): An open-source [deep learning](https://www.ultralytics.com/glossary/deep-learning-dl) framework ([PyTorch](https://www.ultralytics.com/glossary/pytorch)).
   - [`opencv-python`](https://pypi.org/project/opencv-python/): [OpenCV](https://opencv.org/) library for [computer vision](https://www.ultralytics.com/glossary/computer-vision-cv) tasks.
   - [`exifread`](https://github.com/ianare/exif-py): Library to read Exif metadata from image files.
-  - [`bokeh`](https://bokeh.org/): For interactive data visualization (`plots.py`, used by `vidExample.py`, needs Bokeh < 3 and NumPy < 2).
+  - [`bokeh`](https://bokeh.org/): For interactive data visualization.
 
 - **MATLAB 2018a or newer**: Some scripts require [MATLAB](https://www.mathworks.com/products/matlab.html). Clone the common functions repository and add it to your MATLAB path:
 
