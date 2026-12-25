@@ -15,7 +15,7 @@ switch platform
         FocalLengthMM = 4.15; %(mm) iPhone 6s from EXIF
         %focalLengthPixels = FocalLengthMM / sensorSizeMM(1) * cam.Width
         %FOV = [atand(cam.Width/2/focalLengthPixels) atand(cam.Height/2/focalLengthPixels)]*2; % (deg) camera field of view
-        FOV = atand(sensorSizeMM/2/FocalLengthMM)*2; % (deg) camea field of view
+        FOV = atand(sensorSizeMM/2/FocalLengthMM)*2; % (deg) camera field of view
 
         if isImageFile  % 12MP image 4032x3024
             cam = imfinfo(fname); cam.imageType='image'; cam.videoFlag=false; cam.kltBlockSize=[21 21];
