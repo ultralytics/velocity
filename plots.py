@@ -38,7 +38,7 @@ def plotresults(cam, im, P, S, B, bbox):
     a.image(image=[np.flip(im, 0)], x=0, y=h, dw=w, dh=h, palette=palettes.Greys256)
     a.quad(top=[h], bottom=[0], left=[0], right=[w], alpha=0)  # clear rectangle hack for tooltip image x,y
 
-    # Plog bounding box
+    # Plot bounding box
     a.quad(top=bbox[3], bottom=bbox[2], left=bbox[0], right=bbox[1], color=colors[1], line_width=2, alpha=0.3)
 
     # Plot license plate outline

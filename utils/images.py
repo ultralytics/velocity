@@ -106,7 +106,7 @@ def getCameraParams(fullfilename, platform="iPhone 6s"):  # returns camera param
         focalLength_mm = 4.15  # (mm) iPhone 6s from EXIF
         # focalLength_pix= focalLength_mm / sensorSize_mm[0] * width
         # fov = np.degrees([math.atan(width/2/focalLength_pix) math.atan(height/2/focalLength_pix)]*2)  # (deg) FOV
-        fov = np.degrees(np.arctan(sensorSize_mm / 2 / focalLength_mm) * 2)  # (deg) camea field of view
+        fov = np.degrees(np.arctan(sensorSize_mm / 2 / focalLength_mm) * 2)  # (deg) camera field of view
 
         if isvideo:  # 4k VIDEO 3840x2160
             cap = cv2.VideoCapture(fullfilename)
