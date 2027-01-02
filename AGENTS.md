@@ -36,7 +36,7 @@ Work on a feature branch in a new git worktree (`git fetch origin main && git wo
 
 ## Verifying a change
 
-The sample clips are the only regression check. Run `python vidExample.py`, which writes `bokeh plots.html` and opens it in a browser, and compare the last lines with these results:
+The sample clips are the only regression check. Run `python vidExample.py`, which writes `bokeh plots.html` and opens it in a browser, on unchanged `main` and on your branch in the same environment, and compare the last lines. The results below, from macOS with OpenCV 5.1, are only a reference, because they vary with the platform and the OpenCV version:
 
 | Clip and start frame in `vidExample.py` | Real speed | Result              |
 | --------------------------------------- | ---------- | ------------------- |
